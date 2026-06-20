@@ -23,4 +23,10 @@ function MembershipController.get(): Types.MembershipStatus?
 	return current
 end
 
+-- Convenience read of the synced Roblox Premium flag. Defaults to false until
+-- the first server broadcast arrives (fail closed).
+function MembershipController.isRobloxPremium(): boolean
+	return current ~= nil and current.robloxPremium
+end
+
 return MembershipController
