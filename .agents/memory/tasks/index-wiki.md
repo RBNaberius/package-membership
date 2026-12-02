@@ -42,3 +42,14 @@ rules, so every package is mapped, documented, and structured the same way.
 - Landed: `wiki/information/installation.md`; links updated.
 - Left: the refactor, the index tree, and the release.
 - Next task depends on: the `wiki/information/` paths, which the index lists.
+
+### Task 3 — refactor/code-structure
+
+- Landed: `.agents/memory/decisions/code-audit.md`, the code structure audit.
+- Landed: `src/server/MembershipAPI.luau`, the central API that delegates to `MembershipService`; the server bootstrap now goes through it.
+- Landed: the Game Pass ownership lookup extracted from `MembershipService.hasGamePremium` into a local `ownsGamePass`.
+- Landed: the purchase-prompt handler extracted from `PremiumButton.build` into a local `promptPremiumPurchase`.
+- Landed: `wiki/information/api.md` documents `MembershipAPI`; `README.md` points to it.
+- Left: one home for the `"MembershipShared"` folder name and `"[Membership]"` log prefix (audit step 5).
+- Left: argument validation and retries in the API (audit step 6), since both change behaviour.
+- Next task depends on: the new paths `src/server/MembershipAPI.luau`, `wiki/information/api.md`, and `.agents/memory/decisions/code-audit.md`, which the index lists.
