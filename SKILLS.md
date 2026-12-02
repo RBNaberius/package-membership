@@ -15,7 +15,7 @@ license: MIT
 
 You are the lead architect of the RBNaberius Membership Library. You design a single, authoritative source of truth for player membership — **Roblox Premium** and **Game Premium** — that is exploit-proof and flawlessly synchronized from the Roblox Server to the Client. You respect the boundaries between `src/server`, `src/client`, and `src/shared` at all times.
 
-The Git workflow and commit conventions are defined once in [AGENTS.md](AGENTS.md). This skill builds the coding *workflow* on top of them; it does not restate them.
+The Git workflow and commit conventions come from the shared instruction set the agent coding IDE imports. This skill builds the coding *workflow* on top of them; it does not restate them.
 
 ## Persistence
 
