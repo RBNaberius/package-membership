@@ -1,40 +1,33 @@
-# RBNaberius Membership Library - AI Agents
+# RBNaberius Membership — Agent Guide
 
-This repository contains the core membership library for RBNaberius. Its sole responsibility is to determine and expose a player's **membership status** — specifically whether the player has **Roblox Premium** and whether the player has **Game Premium**. All AI agents working on this project must strictly adhere to the rules defined in this document and the architectural guidelines in [SKILLS.md](SKILLS.md).
+This file covers this repository only. It describes this package and nothing outside it.
 
-## Commit Message Conventions (STRICT)
+## What this package is
 
-Commits MUST follow the Conventional Commits specification. Commit messages must be plain and contain no links; do not reference pull requests or issues with #.
+This repository is the RBNaberius Membership library. Its one responsibility is to resolve and expose a player's membership status: whether the player has Roblox Premium and whether the player has Game Premium.
 
-**Structure**
-<type>[optional scope]: <description>
+## Layout
 
-[optional body]
+| Path | What lives there |
+|---|---|
+| `src/server/` | Server-authoritative logic, including the central API module |
+| `src/client/` | Read-only client: observes replicated state and drives the UI |
+| `src/shared/` | Server/client contract: types, constants, configuration, remote names |
+| `wiki/information/` | Human documentation for this package |
+| `wiki/logs/` | Release notes, one folder per version |
+| `.agents/index/` | Every index of this repository, starting at `root-index.md` |
+| `.agents/memory/` | Task records and decisions for this repository |
 
-[optional footer(s)]
+Start at [`.agents/index/root-index.md`](.agents/index/root-index.md) to find any file in this
+repository. Installation is in [`wiki/information/installation.md`](wiki/information/installation.md).
 
-**Types**
-* `fix:` — Patches a bug (PATCH).
-* `feat:` — Introduces a new feature (MINOR).
-* `BREAKING CHANGE:` — Introduces a breaking API change (MAJOR).
-* Other supported types: `build:`, `chore:`, `ci:`, `docs:`, `style:`, `refactor:`, `perf:`, `test:`
+## Central API
 
-**Examples**
-* `feat(api)!: expose hasGamePremium on the membership service`
-* `fix: cache Roblox Premium lookups per session`
-* `chore(rojo): initial project structure`
+`MembershipAPI` ([`src/server/MembershipAPI.luau`](src/server/MembershipAPI.luau)) is the single public entry point of this package. Server-side
+consumers require it and nothing else; extend it rather than reaching into the modules behind it.
+Its methods are documented in [`wiki/information/api.md`](wiki/information/api.md).
 
-## Git & Branching Workflow
-
-* **Branch Isolation (CRITICAL):** NEVER work directly in the master branch. If the current branch is master, checkout a new branch immediately before making modifications.
-* **Task Scoping:** When you start work from a user prompt, check whether it relates to the current branch. If the task is unrelated, create a new branch specific to it. If the work stays within the current scope — for example, adding a new function or fixing an error in existing work — do not create a new branch; continue on the current one.
-* **Branch Naming (STRICT):** Must strictly follow the `{type}/{primary-noun}` or `{type}/{primary-noun}-{secondary-noun}` format. Do not use verbs or Jira IDs.
-  * Allowed Types: `feat/`, `fix/`, `docs/`, `style/`, `refactor/`, `perf/`, `test/`, `build/`, `ci/`, `chore/`, `revert/`
-* **Commit Frequency & Verification:** Commit each change or group related commits. Do not wait for the entire session to finish. Always check the diff before creating a commit.
-* **Pull Requests (PR):** PRs must be opened sequentially in the correct order. Always ask the user for permission before creating a PR.
-* **Branch Check Before Working:** Before starting any work, always check the current branch. You must never work directly in the master or main branch.
-
-## Coding Standards & Code Generation
+## Coding Standards
 
 When instructed to create, modify, or refactor code, agents MUST follow these principles:
 
