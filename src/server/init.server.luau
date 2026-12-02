@@ -6,7 +6,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local MembershipService = require(script:WaitForChild("MembershipService"))
+local MembershipAPI = require(script:WaitForChild("MembershipAPI"))
 local Config = require(ReplicatedStorage:WaitForChild("MembershipShared"):WaitForChild("Config"))
 
 local syncEvent = Instance.new("RemoteEvent")
@@ -14,7 +14,7 @@ syncEvent.Name = Config.remoteName
 syncEvent.Parent = ReplicatedStorage
 
 local function publish(player: Player)
-	syncEvent:FireClient(player, MembershipService.resolve(player))
+	syncEvent:FireClient(player, MembershipAPI.resolve(player))
 end
 
 Players.PlayerAdded:Connect(publish)

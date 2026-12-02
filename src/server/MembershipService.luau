@@ -20,24 +20,30 @@ function MembershipService.isRobloxPremium(player: Player): boolean
 	return player.MembershipType == Enum.MembershipType.Premium
 end
 
--- Game Premium: verified via Game Pass ownership. Wraps the async call and
--- fails closed if MarketplaceService errors.
+-- Game Pass ownership lookup. Wraps the async call and fails closed if
+-- MarketplaceService errors.
+local function ownsGamePass(userId: number, gamePassId: number): boolean
+	local ok, ownsOrErr = pcall(function()
+		return MarketplaceService:UserOwnsGamePassAsync(userId, gamePassId)
+	end)
+
+	if not ok then
+		warn(`[Membership] Game Premium check failed for {userId}: {ownsOrErr}`)
+		return false
+	end
+
+	return ownsOrErr == true
+end
+
+-- Game Premium: verified via Game Pass ownership. A Game Pass id of 0 or less
+-- disables the check.
 function MembershipService.hasGamePremium(player: Player): boolean
 	local gamePassId = Config.gamePremiumGamePassId
 	if gamePassId <= 0 then
 		return false
 	end
 
-	local ok, ownsOrErr = pcall(function()
-		return MarketplaceService:UserOwnsGamePassAsync(player.UserId, gamePassId)
-	end)
-
-	if not ok then
-		warn(`[Membership] Game Premium check failed for {player.UserId}: {ownsOrErr}`)
-		return false
-	end
-
-	return ownsOrErr == true
+	return ownsGamePass(player.UserId, gamePassId)
 end
 
 -- Resolve the full, server-authoritative status for a player.

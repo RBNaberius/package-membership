@@ -13,6 +13,16 @@ local PremiumButton = {}
 
 local button: TextButton? = nil
 
+-- Open Roblox's native Premium purchase prompt; logs instead of erroring.
+local function promptPremiumPurchase()
+	local ok, err = pcall(function()
+		MarketplaceService:PromptPremiumPurchase(localPlayer)
+	end)
+	if not ok then
+		warn(`[Membership] Failed to prompt Premium purchase: {err}`)
+	end
+end
+
 local function build(): TextButton
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "RobloxPremiumGui"
@@ -39,14 +49,7 @@ local function build(): TextButton
 	corner.CornerRadius = UDim.new(0, 8)
 	corner.Parent = btn
 
-	btn.Activated:Connect(function()
-		local ok, err = pcall(function()
-			MarketplaceService:PromptPremiumPurchase(localPlayer)
-		end)
-		if not ok then
-			warn(`[Membership] Failed to prompt Premium purchase: {err}`)
-		end
-	end)
+	btn.Activated:Connect(promptPremiumPurchase)
 
 	gui.Parent = localPlayer:WaitForChild("PlayerGui")
 	return btn
